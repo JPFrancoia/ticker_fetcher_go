@@ -15,6 +15,16 @@ func init() {
 	rootCmd.AddCommand(indexCmd)
 }
 
+func coloredPercentage(value float64) string {
+	color := "${color2}"
+	if value < 0 {
+		color = "${color5}"
+	} else if value > 0 {
+		color = "${color4}"
+	}
+	return fmt.Sprintf("%s%.2f %%${color2}", color, value)
+}
+
 var rootCmd = &cobra.Command{
   Use:   "ticker_fetcher",
   Short: "Fetch financial information.",

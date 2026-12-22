@@ -19,18 +19,18 @@ var stockCmd = &cobra.Command{
 		display := func(data yahoo.YahooInfo) {
 			if data.Currency == "USD" {
 				fmt.Printf(
-					"${alignc}%s = %.2f (%.2f %%)\n\n",
+					"${alignc}%s = %.2f (%s)\n\n",
 					data.Symbol,
 					data.Price,
-					data.Diff(),
+					coloredPercentage(data.Diff()),
 				)
 			} else {
 				fmt.Printf(
-					"${alignc}%s = %.2f %s (%.2f %%)\n\n",
+					"${alignc}%s = %.2f %s (%s)\n\n",
 					data.Symbol,
 					data.Price,
 					data.Currency,
-					data.Diff(),
+					coloredPercentage(data.Diff()),
 				)
 			}
 		}

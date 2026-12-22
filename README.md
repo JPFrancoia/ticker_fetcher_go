@@ -37,5 +37,5 @@ Example:
 
 ```shell
 ticker_fetcher stock AAPL
-${alignc}AAPL = 192.75 (0.42 %)
+${alignc}AAPL = 192.75 (${color4}0.42 %${color2})
 ```

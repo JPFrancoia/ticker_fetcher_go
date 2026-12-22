@@ -22,19 +22,19 @@ var fundCmd = &cobra.Command{
 		display := func(data yahoo.YahooInfo) {
 			if data.Currency == "USD" {
 				fmt.Printf(
-					"${alignc}%s = %.2f (%.2f %%)\n\n",
+					"${alignc}%s = %.2f (%s)\n\n",
 					data.Symbol,
 					data.Price,
-					data.Diff(),
+					coloredPercentage(data.Diff()),
 				)
 			} else {
 				price, currency := utils.ConvertDecimal(data.Price, data.Currency)
 				fmt.Printf(
-					"${alignc}%s = %.2f %s (%.2f %%)\n\n",
+					"${alignc}%s = %.2f %s (%s)\n\n",
 					data.Symbol,
 					price,
 					currency,
-					data.Diff(),
+					coloredPercentage(data.Diff()),
 				)
 			}
 		}

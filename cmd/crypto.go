@@ -24,18 +24,18 @@ var cryptoCmd = &cobra.Command{
 
 			if data.Currency == "USD" {
 				fmt.Printf(
-					"${alignc}1 %s = %.2f (%.2f %%)\n\n",
+					"${alignc}1 %s = %.2f (%s)\n\n",
 					ticker,
 					data.Price,
-					data.Diff(),
+					coloredPercentage(data.Diff()),
 				)
 			} else {
 				fmt.Printf(
-					"${alignc}1 %s = %.2f %s (%.2f %%)\n\n",
+					"${alignc}1 %s = %.2f %s (%s)\n\n",
 					ticker,
 					data.Price,
 					data.Currency,
-					data.Diff(),
+					coloredPercentage(data.Diff()),
 				)
 			}
 		}
